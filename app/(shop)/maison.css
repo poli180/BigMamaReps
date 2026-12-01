@@ -1,6 +1,11 @@
 @import "@fontsource/cormorant-garamond/latin-400.css";
 @import "@fontsource/cormorant-garamond/latin-400-italic.css";
 @import "@fontsource/manrope/latin-400.css";
+@import "lenis/dist/lenis.css";
+html:has(.maison) {
+  scroll-behavior: auto;
+  scroll-padding-top: 100px;
+}
 .maison {
   --v-ink: #121613;
   --v-paper: #eeeae1;

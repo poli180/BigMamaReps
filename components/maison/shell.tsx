@@ -181,6 +181,7 @@ export function MaisonShell({ children }: { children: React.ReactNode }) {
           <dialog
             ref={dialog}
             className="v-dialog"
+            aria-labelledby="v-dialog-title"
             onCancel={() => setPanel(null)}
             onClick={(e) => {
               if (e.target === e.currentTarget) setPanel(null);
@@ -195,7 +196,7 @@ export function MaisonShell({ children }: { children: React.ReactNode }) {
                 Schließen <span aria-hidden="true">×</span>
               </button>
               <p className="v-label">VELOR · ZEITKULTUR</p>
-              <h2>
+              <h2 id="v-dialog-title">
                 {panel === "menu"
                   ? "Die Welt von VELOR."
                   : panel === "search"
