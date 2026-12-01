@@ -28,33 +28,15 @@ test("catalog revision changes durably and public status is never cached", async
   await catalogChanged();
   assert.notEqual(await catalogRevision(), after);
 });
-test("supplier import creates 24 unavailable drafts and preserves edits on repeat", async () => {
+test("retired supplier import leaves existing admin records unchanged", async () => {
   const { importSupplierCatalog } = await import("../lib/import-supplier");
-  const first = await importSupplierCatalog();
-  assert.equal(first.created, 24);
-  const rows = await db.product.findMany({
-    where: { id: { startsWith: "supplier-" } },
-    include: { variants: true },
-  });
-  assert.equal(rows.length, 24);
-  assert.ok(
-    rows.every(
-      (p) =>
-        !p.active &&
-        Number(p.basePrice) === 0 &&
-        p.variants.every((v) => v.stock === 0),
-    ),
+  const before = await db.product.findMany({ include: { variants: true } });
+  assert.deepEqual(await importSupplierCatalog(), { created: 0, total: 0 });
+  assert.deepEqual(await importSupplierCatalog(), { created: 0, total: 0 });
+  assert.deepEqual(
+    await db.product.findMany({ include: { variants: true } }),
+    before,
   );
-  await db.product.update({
-    where: { id: rows[0].id },
-    data: { name: "Eigener Titel", basePrice: 89 },
-  });
-  assert.equal((await importSupplierCatalog()).created, 0);
-  const edited = await db.product.findUniqueOrThrow({
-    where: { id: rows[0].id },
-  });
-  assert.equal(edited.name, "Eigener Titel");
-  assert.equal(Number(edited.basePrice), 89);
 });
 const sessions = new Map<string, any>();
 const payments = new Map<string, any>();

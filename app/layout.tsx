@@ -5,17 +5,13 @@ import "./upgrade.css";
 import "./interactions.css";
 export const metadata: Metadata = {
   title: {
-    default: "BigMamaReps — Wear it your way.",
-    template: "%s | BigMamaReps",
+    default: "VELOR — Zeitkultur",
+    template: "%s | VELOR",
   },
   description:
-    "Zeitlose Essentials, entspannte Silhouetten und dein eigener Style.",
+    "Eine Studie über Zeit, Form und die Kunst des Wesentlichen. Entdecken Sie die Uhrenwelt von VELOR.",
   icons: {
-    icon: [
-      { url: "/favicon.ico?v=2", sizes: "any" },
-      { url: "/favicon.svg?v=2", type: "image/svg+xml" },
-    ],
-    apple: { url: "/apple-touch-icon.png?v=2", sizes: "180x180" },
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
 };
 export default function RootLayout({
