@@ -27,8 +27,8 @@ export default function Journal() {
           <p>{text}</p>
         </section>
       ))}
-      <Link href="/#kollektionen" className="v-link">
-        Zur Kollektion <span aria-hidden="true">→</span>
+      <Link href="/#kollektionen" className="v-button">
+        Zur Kollektion
       </Link>
     </article>
   );

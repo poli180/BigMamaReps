@@ -133,8 +133,8 @@ export function MaisonShell({ children }: { children: React.ReactNode }) {
               <p className="v-label">NEUIGKEITEN</p>
               <h2>Updates von VELOR.</h2>
               <p>Informationen zu neuen Entwürfen und zur Kollektion.</p>
-              <Link className="v-link" href="/#boutique">
-                Interesse vormerken <span aria-hidden="true">↗</span>
+              <Link className="v-button" href="/#boutique">
+                Interesse vormerken
               </Link>
             </div>
             <Link href="/" className="v-footer-mark">
@@ -207,7 +207,7 @@ export function MaisonShell({ children }: { children: React.ReactNode }) {
                     Diese Vorschau ist auf Deutsch verfügbar. Weitere Sprachen
                     folgen.
                   </p>
-                  <button className="v-link" onClick={() => setPanel(null)}>
+                  <button className="v-button" onClick={() => setPanel(null)}>
                     Deutsch · Schweiz <span>✓</span>
                   </button>
                 </>
@@ -242,7 +242,6 @@ export function MaisonShell({ children }: { children: React.ReactNode }) {
                             <strong>{name}</strong>
                             <p>{description}</p>
                           </div>
-                          <span aria-hidden="true">↗</span>
                         </Link>
                       ),
                     )}

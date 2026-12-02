@@ -95,8 +95,8 @@ export function Home({ hasVideo }: { hasVideo: boolean }) {
             <br />
             Der erste Uhrenentwurf von VELOR.
           </p>
-          <a className="v-link" href="#kollektionen">
-            Kollektion ansehen <span aria-hidden="true">↗</span>
+          <a className="v-button" href="#kollektionen">
+            Kollektion ansehen
           </a>
         </div>
         <div className="v-hero-bottom">
@@ -133,8 +133,8 @@ export function Home({ hasVideo }: { hasVideo: boolean }) {
             Gestaltung. Die dunkle und die helle Variante setzen
             unterschiedliche Akzente.
           </p>
-          <a href="#details" className="v-link">
-            Gestaltung im Detail <span aria-hidden="true">→</span>
+          <a href="#details" className="v-button">
+            Gestaltung im Detail
           </a>
         </Reveal>
       </section>
@@ -224,10 +224,10 @@ export function Home({ hasVideo }: { hasVideo: boolean }) {
                 </div>
                 <a
                   href="#boutique"
-                  className="v-round-link"
-                  aria-label={c.name + " im Gespräch entdecken"}
+                  className="v-button"
+                  aria-label={c.name + " anfragen"}
                 >
-                  ↗
+                  Anfragen
                 </a>
               </div>
             </article>
@@ -285,8 +285,8 @@ export function Home({ hasVideo }: { hasVideo: boolean }) {
             gebürsteten Oberflächen? Im Journal betrachten wir einzelne Elemente
             einer Uhr.
           </p>
-          <Link className="v-link" href="/journal">
-            Beiträge lesen <span aria-hidden="true">↗</span>
+          <Link className="v-button" href="/journal">
+            Beiträge lesen
           </Link>
           <p className="v-small">Redaktionelle Vorschau</p>
         </Reveal>

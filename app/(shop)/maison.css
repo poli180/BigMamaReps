@@ -81,34 +81,46 @@ html:has(.maison) {
 }
 .v-label {
   font-family: Manrope, Arial, sans-serif !important;
-  font-size: 11px !important !important;
+  font-size: 11px !important;
   font-weight: 500;
   letter-spacing: 0.12em;
   line-height: 1.7 !important;
 }
 .v-small {
-  font-size: 12px !important !important;
+  font-size: 12px !important;
   line-height: 1.7 !important;
   color: var(--v-muted);
 }
-.v-link {
+.maison .v-button {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  padding: 14px 0 9px;
-  border-bottom: 1px solid currentColor;
-  font-size: 13px;
-  min-height: 44px;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: var(--v-paper);
+  color: var(--v-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
 }
-.v-link span {
-  font-size: 19px;
+.maison .v-button:hover:not(:disabled) {
+  opacity: 0.85;
 }
-.v-link:hover span {
-  transform: translateX(3px);
+.maison .v-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
-.v-link span {
-  transition: transform 0.5s var(--v-ease);
+.maison :is(.v-philosophy, .v-collections, .v-atelier) .v-button {
+  background: var(--v-ink);
+  color: var(--v-paper);
 }
 .v-skip {
   position: fixed;
@@ -254,7 +266,7 @@ html:has(.maison) {
   letter-spacing: -0.05em;
 }
 .v-hero-copy > .v-label,
-.v-hero-copy > .v-link {
+.v-hero-copy > .v-button {
   animation: v-enter 1.2s var(--v-ease) 0.25s both;
 }
 .v-hero-bottom {
@@ -304,14 +316,14 @@ html:has(.maison) {
 .v-large-copy {
   font-family: Manrope, Arial, sans-serif;
   font-size: 22px;
-  line-height: 1.55 !important !important;
+  line-height: 1.55 !important;
   letter-spacing: -0.015em;
 }
 .v-philosophy-copy > p:not(.v-large-copy) {
   font-size: 15px;
   color: #595e58;
 }
-.v-philosophy .v-link {
+.v-philosophy .v-button {
   margin-top: 18px;
 }
 .v-showcase {
@@ -369,7 +381,7 @@ html:has(.maison) {
   margin-top: 15px;
 }
 .v-showcase-note .v-small {
-  font-size: 11px !important !important;
+  font-size: 11px !important;
 }
 .v-showcase-line {
   position: absolute;
@@ -434,8 +446,9 @@ html:has(.maison) {
 }
 .v-collection-copy {
   display: flex;
-  justify-content: space-between;
-  gap: 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
   padding-top: 25px;
 }
 .v-collection-copy h3 {
@@ -448,18 +461,6 @@ html:has(.maison) {
 }
 .v-collection-copy .v-small {
   color: #626158;
-}
-.v-round-link {
-  border: 0;
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 0;
-  font-size: 22px;
-  flex-shrink: 0;
-  margin-top: 8px;
-  border-bottom: 1px solid #92978f;
 }
 .v-details {
   background: #e9eae5;
@@ -500,7 +501,7 @@ html:has(.maison) {
   color: #5d6056;
   margin-top: 30px;
 }
-.v-atelier .v-link {
+.v-atelier .v-button {
   margin-top: 15px;
 }
 .v-appointment {
@@ -586,19 +587,7 @@ html:has(.maison) {
   text-underline-offset: 3px;
 }
 .v-submit {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 17px 22px;
-  background: #eceee7;
-  color: #121613;
-  min-height: 55px;
-  text-align: left;
-  font-size: 14px;
-  font-weight: 500;
-}
-.v-submit span {
-  font-size: 20px;
+  width: 100%;
 }
 .v-form .v-small {
   margin: 0;
@@ -737,9 +726,6 @@ html:has(.maison) {
   border-top: 1px solid var(--v-line);
   padding: 24px 0;
 }
-.v-mega > a > span:last-child {
-  margin-left: auto;
-}
 .v-mega strong {
   font-family: Manrope, Arial, sans-serif;
   font-weight: 500;
@@ -807,7 +793,7 @@ html:has(.maison) {
 }
 .quiet .v-hero-copy h1,
 .quiet .v-hero-copy > .v-label,
-.quiet .v-hero-copy > .v-link {
+.quiet .v-hero-copy > .v-button {
   opacity: 1;
   transform: none;
 }
@@ -821,13 +807,7 @@ html:has(.maison) {
     transform: translateY(0);
   }
 }
-.v-hero-copy > .v-link {
-  border: 1px solid #f4f3ef;
-  background: #f4f3ef;
-  color: #191b1a;
-  padding: 14px 22px;
-  min-height: 50px;
-  font-weight: 500;
+.v-hero-copy > .v-button {
   animation: v-enter 0.8s var(--v-ease) 0.15s both;
 }
 .v-details-heading > p:not(.v-label) {
@@ -959,7 +939,7 @@ html:has(.maison) {
     font-size: 62px;
   }
   .v-hero-copy .v-label {
-    font-size: 10px !important !important;
+    font-size: 10px !important;
     margin-bottom: 20px;
   }
   .v-hero-copy > p:not(.v-label) {
@@ -1145,7 +1125,7 @@ html:has(.maison) {
   }
   .v-hero-copy h1,
   .v-hero-copy > .v-label,
-  .v-hero-copy > .v-link {
+  .v-hero-copy > .v-button {
     opacity: 1;
     transform: none;
   }

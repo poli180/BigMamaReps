@@ -92,9 +92,8 @@ export function Appointment() {
           zu.
         </span>
       </label>
-      <button className="v-submit" disabled={busy} type="submit">
+      <button className="v-button v-submit" disabled={busy} type="submit">
         {busy ? "Wird übermittelt …" : "Anfrage senden"}
-        <span aria-hidden="true">↗</span>
       </button>
       <p className="v-small">
         Unverbindliche Anfrage. Ein Termin oder Newsletter-Abonnement entsteht
