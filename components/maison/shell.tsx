@@ -5,11 +5,11 @@ import { useReducedMotion } from "framer-motion";
 const MotionPreference = createContext(true);
 export const useQuiet = () => useContext(MotionPreference);
 const destinations = [
-  ["Kollektionen", "/#kollektionen", "Studien über Form und Licht"],
-  ["Uhrmacherkunst", "/#manufaktur", "Der Wert eines Details"],
-  ["Die Maison", "/#atelier", "Unsere Idee von Zeit"],
-  ["Service & Beratung", "/#boutique", "Ein persönliches Gespräch"],
-  ["Journal", "/journal", "Gedanken aus dem Atelier"],
+  ["Kollektionen", "/#kollektionen", "Obscur und Clair"],
+  ["Gestaltung", "/#details", "Zifferblatt, Gehäuse und Armband"],
+  ["Der Entwurf", "/#manufaktur", "Die Gestaltung von VELOR"],
+  ["Service & Beratung", "/#boutique", "Fragen zu unseren Entwürfen"],
+  ["Journal", "/journal", "Beiträge zur Uhrengestaltung"],
 ];
 export function MaisonShell({ children }: { children: React.ReactNode }) {
   const systemQuiet = useReducedMotion();
@@ -130,13 +130,11 @@ export function MaisonShell({ children }: { children: React.ReactNode }) {
         <footer className="v-footer">
           <div className="v-footer-top">
             <div>
-              <p className="v-label">IN VERBINDUNG BLEIBEN</p>
-              <h2>
-                Zeit für <em>Neuigkeiten.</em>
-              </h2>
-              <p>Notizen zu Form, Material und Uhrmacherkunst.</p>
+              <p className="v-label">NEUIGKEITEN</p>
+              <h2>Updates von VELOR.</h2>
+              <p>Informationen zu neuen Entwürfen und zur Kollektion.</p>
               <Link className="v-link" href="/#boutique">
-                Newsletter vormerken <span aria-hidden="true">↗</span>
+                Interesse vormerken <span aria-hidden="true">↗</span>
               </Link>
             </div>
             <Link href="/" className="v-footer-mark">
@@ -198,7 +196,7 @@ export function MaisonShell({ children }: { children: React.ReactNode }) {
               <p className="v-label">VELOR · ZEITKULTUR</p>
               <h2 id="v-dialog-title">
                 {panel === "menu"
-                  ? "Die Welt von VELOR."
+                  ? "Entdecken Sie VELOR."
                   : panel === "search"
                     ? "Was möchten Sie entdecken?"
                     : "Ihre Sprache."}
@@ -234,13 +232,12 @@ export function MaisonShell({ children }: { children: React.ReactNode }) {
                     className="v-mega"
                   >
                     {(panel === "search" ? results : destinations).map(
-                      ([name, href, description], i) => (
+                      ([name, href, description]) => (
                         <Link
                           key={name}
                           href={href}
                           onClick={() => setPanel(null)}
                         >
-                          <span className="v-label">0{i + 1}</span>
                           <div>
                             <strong>{name}</strong>
                             <p>{description}</p>

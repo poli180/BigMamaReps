@@ -3,40 +3,32 @@ export const metadata = { title: "Journal" };
 export default function Journal() {
   return (
     <article className="v-journal v-wrap">
-      <p className="v-label">DAS JOURNAL / REDAKTIONELLER ENTWURF</p>
-      <h1>
-        Über das,
-        <br />
-        <em>was bleibt.</em>
-      </h1>
+      <p className="v-label">JOURNAL / REDAKTIONELLE VORSCHAU</p>
+      <h1>Uhrengestaltung.</h1>
       <p className="v-large-copy">
-        Drei Gedanken aus unserem digitalen Atelier.
+        Ein Blick auf Zifferblatt, Gehäuse und Oberflächen.
       </p>
       {[
         [
-          "01",
-          "Die Linie",
-          "Eine Kontur gibt Orientierung. Bei einer Uhr verbindet sie das Gehäuse mit dem Zifferblatt, den Zeiger mit dem Index. Erst wenn diese Beziehungen stimmen, entsteht Ruhe.",
+          "Das Zifferblatt",
+          "Stundenindizes helfen, die Zeigerstellung schnell abzulesen. Ihre Länge, Breite und Position bestimmen, wie das Zifferblatt wirkt. Eine zurückhaltende Beschriftung lässt mehr Raum für die Zeiger und die Minutenskala.",
         ],
         [
-          "02",
-          "Das Licht",
-          "Gebürstetes Metall streut das Licht. Eine polierte Kante bündelt es. Zwischen beiden liegt ein Spiel mit der Wahrnehmung, das sich mit jeder Bewegung verändert.",
+          "Die Oberfläche",
+          "Poliertes Metall reflektiert das Licht gerichtet. Gebürstete Flächen streuen es entlang ihrer feinen Rillen. Der Wechsel zwischen beiden Bearbeitungen kann Kanten und Übergänge eines Gehäuses betonen.",
         ],
         [
-          "03",
-          "Die Zeit",
-          "Ein Zeitmesser ist ein Gegenstand, den wir mit uns tragen. Seine Bedeutung entsteht auch durch die Momente, die wir mit ihm verbinden.",
+          "Die Proportionen",
+          "Der Durchmesser allein beschreibt eine Uhr nur unvollständig. Auch Gehäusehöhe, Bandanstöße und die Breite der Lünette beeinflussen, wie sie am Handgelenk sitzt und aussieht.",
         ],
-      ].map(([n, t, p]) => (
-        <section key={n}>
-          <p className="v-label">NOTIZ {n}</p>
-          <h2>{t}</h2>
-          <p>{p}</p>
+      ].map(([title, text]) => (
+        <section key={title}>
+          <h2>{title}</h2>
+          <p>{text}</p>
         </section>
       ))}
-      <Link href="/#atelier" className="v-link">
-        Zur Maison <span>↗</span>
+      <Link href="/#kollektionen" className="v-link">
+        Zur Kollektion <span aria-hidden="true">→</span>
       </Link>
     </article>
   );

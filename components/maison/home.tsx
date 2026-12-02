@@ -88,18 +88,15 @@ export function Home({ hasVideo }: { hasVideo: boolean }) {
         )}
         <div className="v-hero-shade" />
         <div className="v-hero-copy">
-          <p className="v-label">DIE KUNST DES WESENTLICHEN</p>
-          <h1 id="hero-title">
-            <span>Zeit bleibt.</span>
-            <em>Das Wesentliche auch.</em>
-          </h1>
+          <p className="v-label">VELOR — KOLLEKTIONSENTWURF</p>
+          <h1 id="hero-title">Obscur.</h1>
           <p>
-            Eine neue Perspektive auf die Uhr.
+            Dunkles Zifferblatt. Feine Indizes.
             <br />
-            Geschaffen als Ausdruck Ihrer Zeit.
+            Der erste Uhrenentwurf von VELOR.
           </p>
           <a className="v-link" href="#kollektionen">
-            Die Kollektionen entdecken <span aria-hidden="true">↗</span>
+            Kollektion ansehen <span aria-hidden="true">↗</span>
           </a>
         </div>
         <div className="v-hero-bottom">
@@ -107,40 +104,37 @@ export function Home({ hasVideo }: { hasVideo: boolean }) {
             <span className="v-scroll-line" aria-hidden="true" />
             Weiter entdecken
           </a>
-          <span>STUDIE 01 · FORM IN RUHE</span>
+          <span>OBSCUR / DUNKLES ZIFFERBLATT</span>
           {hasVideo && !videoFailed ? (
             <button onClick={() => setPaused(!paused)} disabled={quiet}>
               {quiet || paused ? "Film fortsetzen" : "Film pausieren"}
             </button>
           ) : (
-            <span>VISUELLE STUDIE · FILM FOLGT</span>
+            <span>DESIGNVORSCHAU</span>
           )}
         </div>
       </section>
       <section className="v-philosophy v-wrap" id="manufaktur">
         <Reveal>
-          <p className="v-label">01 / UNSERE PHILOSOPHIE</p>
+          <p className="v-label">DER ENTWURF</p>
           <h2>
-            Nicht mehr.
+            Eine Form.
             <br />
-            <em>Mehr Bedeutung.</em>
+            Zwei Zifferblätter.
           </h2>
         </Reveal>
         <Reveal className="v-philosophy-copy">
           <p className="v-large-copy">
-            Eine Uhr misst Zeit.
-            <br />
-            Was sie uns bedeutet,
-            <br />
-            geht weit darüber hinaus.
+            Obscur und Clair verbinden ein rundes Gehäuse mit einem reduzierten
+            Zifferblatt.
           </p>
           <p>
-            Eine klare Linie. Die Balance eines Gehäuses. Licht, das über eine
-            Oberfläche wandert. VELOR beginnt mit der Frage, was bleibt, wenn
-            man alles Überflüssige weglässt.
+            Schmale Stundenindizes und zwei zentrale Zeiger bestimmen die
+            Gestaltung. Die dunkle und die helle Variante setzen
+            unterschiedliche Akzente.
           </p>
-          <a href="#atelier" className="v-link">
-            Die Idee unserer Maison <span aria-hidden="true">↗</span>
+          <a href="#details" className="v-link">
+            Gestaltung im Detail <span aria-hidden="true">→</span>
           </a>
         </Reveal>
       </section>
@@ -151,12 +145,8 @@ export function Home({ hasVideo }: { hasVideo: boolean }) {
       >
         <div className="v-showcase-sticky">
           <div className="v-showcase-title">
-            <p className="v-label">02 / DIE FORM DER ZEIT</p>
-            <h2>
-              In jedem Winkel.
-              <br />
-              <em>Ein Gedanke.</em>
-            </h2>
+            <p className="v-label">3D-ANSICHT</p>
+            <h2>Obscur im Detail.</h2>
           </div>
           <div className="v-watch-stage">
             <Image
@@ -170,15 +160,13 @@ export function Home({ hasVideo }: { hasVideo: boolean }) {
             )}
           </div>
           <div className="v-showcase-note">
-            <span className="v-label">STUDIE 01</span>
+            <span className="v-label">GEHÄUSE & ZIFFERBLATT</span>
             <p>
-              Klare Proportionen.
+              Der Entwurf aus
               <br />
-              Ein leiser Charakter.
+              verschiedenen Blickwinkeln.
             </p>
-            <span className="v-small">
-              Prozedurales 3D-Modell · Designplatzhalter
-            </span>
+            <span className="v-small">Interaktive Entwurfsansicht</span>
           </div>
           <motion.div
             className="v-showcase-line"
@@ -189,34 +177,30 @@ export function Home({ hasVideo }: { hasVideo: boolean }) {
       <section className="v-collections v-wrap" id="kollektionen">
         <Reveal className="v-section-heading">
           <div>
-            <p className="v-label">03 / KOLLEKTIONSSTUDIEN</p>
-            <h2>
-              Zwei Ausdrücke.
-              <br />
-              <em>Eine Haltung.</em>
-            </h2>
+            <p className="v-label">VELOR</p>
+            <h2>Die Kollektion.</h2>
           </div>
           <p>
-            Entwürfe zwischen Licht und Schatten.
+            Zwei Varianten des aktuellen Entwurfs.
             <br />
-            Ein erster Blick auf unsere Formensprache.
+            Noch nicht im Verkauf.
           </p>
         </Reveal>
         <div className="v-collection-grid">
           {[
             {
               name: "Obscur",
-              label: "01 / DIE TIEFE",
+              label: "DUNKLES ZIFFERBLATT",
               image: "/media/collection-dark.webp",
               description:
-                "Dunkle Flächen. Präzise Konturen. Eine Studie in Zurückhaltung.",
+                "Dunkles Zifferblatt mit champagnerfarbenen Zeigern und Indizes.",
             },
             {
               name: "Clair",
-              label: "02 / DAS LICHT",
+              label: "HELLES ZIFFERBLATT",
               image: "/media/collection-light.webp",
               description:
-                "Helle Nuancen. Warme Reflexe. Eine Studie in Leichtigkeit.",
+                "Helles Zifferblatt mit feinen Indizes und dunklem Armband.",
             },
           ].map((c) => (
             <article key={c.name} className="v-collection">
@@ -236,9 +220,7 @@ export function Home({ hasVideo }: { hasVideo: boolean }) {
                 <div>
                   <h3>{c.name}</h3>
                   <p>{c.description}</p>
-                  <span className="v-small">
-                    Kollektionsplatzhalter · nicht im Verkauf
-                  </span>
+                  <span className="v-small">Designstudie</span>
                 </div>
                 <a
                   href="#boutique"
@@ -253,43 +235,38 @@ export function Home({ hasVideo }: { hasVideo: boolean }) {
         </div>
       </section>
       <section className="v-details v-wrap" id="details">
-        <Reveal>
-          <p className="v-label">04 / PRÄZISION IM DETAIL</p>
-          <h2>
-            Die Schönheit liegt
+        <Reveal className="v-details-heading">
+          <p className="v-label">GESTALTUNG</p>
+          <h2>Die Details.</h2>
+          <p>
+            Gehäuse, Zifferblatt und Armband
             <br />
-            <em>im Zusammenspiel.</em>
-          </h2>
+            des aktuellen Entwurfs.
+          </p>
         </Reveal>
-        <div className="v-detail-grid">
-          {[
-            [
-              "01",
-              "Das Werk",
-              "Ein ruhiger Takt. Die mechanische Bewegung steht im Mittelpunkt unserer gestalterischen Studie.",
-            ],
-            [
-              "02",
-              "Das Material",
-              "Gebürstete und polierte Flächen lassen Licht unterschiedlich wirken. Kontraste, die sich erst im Detail zeigen.",
-            ],
-            [
-              "03",
-              "Der Anspruch",
-              "Proportion, Lesbarkeit und Haptik bilden eine Einheit. Technische Daten und Zertifizierungen sind noch offen.",
-            ],
-          ].map(([number, title, text]) => (
-            <Reveal key={number}>
-              <span className="v-detail-number">{number}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </Reveal>
-          ))}
-        </div>
-        <p className="v-small">
-          Konzeptbeschreibung. Keine bestätigten Material-, Herkunfts- oder
-          Leistungsangaben.
-        </p>
+        <Reveal className="v-specification">
+          <dl>
+            <div>
+              <dt>Zifferblatt</dt>
+              <dd>
+                Zwölf Stundenindizes, eine umlaufende Minutenskala und zwei
+                zentrale Zeiger.
+              </dd>
+            </div>
+            <div>
+              <dt>Gehäuse</dt>
+              <dd>Runde Kontur mit schmaler Lünette und seitlicher Krone.</dd>
+            </div>
+            <div>
+              <dt>Armband</dt>
+              <dd>Dunkle Ausführung mit geradem Ansatz am Gehäuse.</dd>
+            </div>
+          </dl>
+          <p className="v-small">
+            Die Abbildungen zeigen Designstudien. Technische Spezifikationen
+            werden mit den finalen Modellen veröffentlicht.
+          </p>
+        </Reveal>
       </section>
       <section className="v-atelier" id="atelier">
         <div className="v-atelier-image">
@@ -301,45 +278,29 @@ export function Home({ hasVideo }: { hasVideo: boolean }) {
           />
         </div>
         <Reveal className="v-atelier-copy">
-          <p className="v-label">DIE MAISON / ATELIER & JOURNAL</p>
-          <h2>
-            Raum für
-            <br />
-            <em>das Bleibende.</em>
-          </h2>
+          <p className="v-label">JOURNAL</p>
+          <h2>Über Uhrengestaltung.</h2>
           <p>
-            Handwerk beginnt mit Aufmerksamkeit. Unser digitales Atelier
-            versammelt Gedanken zu Form, Material und der Beziehung zwischen
-            Mensch und Zeit.
+            Wie verändern Indizes die Lesbarkeit? Was unterscheidet polierte von
+            gebürsteten Oberflächen? Im Journal betrachten wir einzelne Elemente
+            einer Uhr.
           </p>
           <Link className="v-link" href="/journal">
-            Das Journal öffnen <span aria-hidden="true">↗</span>
+            Beiträge lesen <span aria-hidden="true">↗</span>
           </Link>
-          <p className="v-small">
-            Redaktioneller Entwurf. Ein reales Atelier oder Museum ist noch
-            nicht hinterlegt.
-          </p>
+          <p className="v-small">Redaktionelle Vorschau</p>
         </Reveal>
       </section>
       <section className="v-appointment v-wrap" id="boutique">
         <Reveal>
-          <p className="v-label">05 / EIN PERSÖNLICHER MOMENT</p>
-          <h2>
-            Wir nehmen uns
-            <br />
-            <em>Zeit für Sie.</em>
-          </h2>
+          <p className="v-label">KONTAKT</p>
+          <h2>Ihre Anfrage.</h2>
           <p>
-            Für Ihre Fragen, Ihre Perspektive und ein Gespräch über das, was
-            Ihnen wichtig ist.
+            Sie möchten mehr über einen Entwurf erfahren? Schreiben Sie uns.
           </p>
           <div className="v-location">
-            <span className="v-label">BOUTIQUE & BERATUNG</span>
-            <p>
-              Standort und Öffnungszeiten folgen.
-              <br />
-              Derzeit ist keine Boutique hinterlegt.
-            </p>
+            <span className="v-label">PERSÖNLICHE BERATUNG</span>
+            <p>Ein Boutique-Standort steht noch nicht fest.</p>
           </div>
         </Reveal>
         <Appointment />
