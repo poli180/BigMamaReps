@@ -1,13 +1,13 @@
 import { db, isDemo } from "./db";
 export const defaults = {
   heroType: "video",
-  heroUrl: "/media/fashion-lookbook.mp4",
-  heroPoster: "/media/fashion-lookbook.png",
+  heroUrl: "/media/hero.mp4",
+  heroPoster: "/media/watch-poster.webp",
   heroTitle: "Dein Style.\nDeine Regeln.",
   heroSubtitle:
     "Zeitlose Essentials. Entspannte Silhouetten. Gemacht für deinen Alltag.",
   heroCta: "Kollektion entdecken",
-  heroLink: "/shop",
+  heroLink: "/#kollektionen",
   saleTitle: "Guter Style. Besserer Preis.",
   primaryColor: "#222820",
   accentColor: "#d1e4bd",

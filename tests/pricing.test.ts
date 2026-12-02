@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { priceFor, cents } from "../lib/pricing";
 import { productInput, safeHtml, settingsInput } from "../lib/validation";
-import { demoProducts } from "../lib/catalog";
+import { validationProduct } from "./product-fixture";
 import { defaults } from "../lib/settings";
 import { signSession, verifySession } from "../lib/session";
 const now = new Date("2026-09-23T12:00:00Z");
@@ -27,7 +27,12 @@ test("variant overrides cannot be raised by an advertised sale", () => {
   assert.equal(priceFor({ ...p, salePrice: null }, null, now).price, 100);
 });
 test("product validation rejects negative stock, invalid sales, duplicates and malicious html", () => {
-  const p = { ...demoProducts[0], basePrice: 100, onSale: true, salePrice: 75 };
+  const p = {
+    ...validationProduct,
+    basePrice: 100,
+    onSale: true,
+    salePrice: 75,
+  };
   assert.equal(productInput.safeParse(p).success, true);
   assert.equal(
     productInput.safeParse({

@@ -10,3 +10,11 @@ coverage/
 *.tsbuildinfo
 .DS_Store
 .sites-runtime/
+
+.pnpm-store/
+work/
+
+.next-build/
+.next-qa/
+
+.next-preview/

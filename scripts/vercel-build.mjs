@@ -25,4 +25,4 @@ if (process.env.VERCEL_ENV === "production") {
     run("tsx/cli", ["prisma/seed.ts", "--if-empty"]);
   }
 }
-run("next/dist/bin/next", ["build"]);
+run("next/dist/bin/next", ["build", "--webpack"]);
