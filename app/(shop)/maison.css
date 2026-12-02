@@ -625,6 +625,9 @@ html:has(.maison) {
   font-size: 14px;
   color: #b4b9ac;
 }
+.v-footer-top .v-button {
+  margin-top: 20px;
+}
 .v-footer-mark {
   font-family: Manrope, Arial, sans-serif;
   letter-spacing: 0.16em;
